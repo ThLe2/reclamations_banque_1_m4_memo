@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fiche mémo — Écouter, reformuler, faire preuve d’empathie</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0}
+.chaine .ch{background:#fff;border:1px solid var(--filet);border-radius:20px;padding:6px 13px;font-size:13.8px;font-weight:700;color:var(--prune-fonce)}
+.chaine .ch:first-child{background:var(--prune-clair)}
+.chaine .ch:last-child{background:#FBF4F4;color:var(--ko);border-color:#EBCFCF}
+.chaine .fl{color:var(--accent);font-weight:800}
+.dial{margin:14px 0}
+.rep{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--filet)}
+.rep .qui{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--prune-fonce);padding-top:2px}
+.rep.cli .qui{color:var(--gris-moyen)}
+.rep .txt{font-size:15.2px}
+.rep.cli .txt{font-style:italic}
+.rep .com{grid-column:2;font-size:13.6px;background:#FCF8F0;border-left:4px solid var(--amb);padding:6px 11px;border-radius:0 6px 6px 0;color:#6B4E12}
+@media(max-width:640px){.rep{grid-template-columns:1fr}.rep .com{grid-column:1}}
+@media print{.rep,.enc,table,.tri{break-inside:avoid}h2{break-after:avoid}}
+@media(max-width:640px){table{font-size:13.2px}th,td{padding:6px 7px;overflow-wrap:anywhere}.carte{padding:14px 12px}}
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Gestion des réclamations · Banque <span>/</span> Séquence 4 — Écouter, reformuler, faire preuve d’empathie</div><h1>Écouter, reformuler, faire preuve d’empathie</h1><p class="sous">Fiche mémo</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="reclamations_banque_1_m4_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Ce qui empêche d’écouter</h2>
+<div class="carte">
+<table><thead><tr><th>Vient de…</th><th>Exemples</th></tr></thead><tbody><tr><td>l’environnement</td><td>bruit, écran, messages qui arrivent</td></tr><tr><td>celui qui parle</td><td>débit rapide, récit décousu, émotion</td></tr><tr><td>celui qui écoute</td><td>fatigue, idée toute faite, réponse préparée trop tôt</td></tr></tbody></table>
+</div>
+<h2><span class="num">2 ·</span>Reformuler en trois temps</h2>
+<div class="carte">
+<ol>
+<li><b>Les faits</b> : « Le virement est parti le 4 et rien n’est arrivé. »</li>
+<li><b>Le ressenti</b> : « Vous êtes inquiet. »</li>
+<li><b>L’attente</b> : « Vous souhaitez que l’argent arrive avant samedi. »</li>
+</ol>
+<p>Puis je fais valider : « C’est bien cela ? »</p>
+<div class="enc"><span class="t">À retenir</span>Si le client corrige, c’est une bonne nouvelle : vous venez d’éviter une erreur.</div>
+</div>
+<h2><span class="num">3 ·</span>Annoncer la suite</h2>
+<div class="carte">
+<p><b>Qui</b> fait <b>quoi</b>, <b>quand</b>, et comment le client en est <b>informé</b>. Je m’engage sur ce que je maîtrise.</p>
+</div>
+<h2><span class="num">4 ·</span>L’empathie</h2>
+<div class="carte">
+<p>Comprendre ce que l’autre ressent et le lui montrer, sans le vivre à sa place.</p>
+<table><thead><tr><th>J’évite</th><th>Pourquoi</th><th>Je préfère</th></tr></thead><tbody><tr><td>« Ce n’est pas si grave. »</td><td>Je minimise</td><td>« Je comprends que cela vous contrarie. »</td></tr><tr><td>« À votre place, j’aurais… »</td><td>Je fais la leçon</td><td>« Voyons ensemble ce qui est possible. »</td></tr><tr><td>« Moi aussi, ça m’est arrivé… »</td><td>Je parle de moi</td><td>« Racontez-moi ce qui s’est passé pour vous. »</td></tr><tr><td>« Il fallait lire votre contrat. »</td><td>Je reproche</td><td>« Je vous explique ce point. »</td></tr></tbody></table>
+<p>Lors d’un décès : « Je vous présente toutes mes condoléances. » Puis je simplifie les démarches.</p>
+<div class="enc"><span class="t">À retenir</span>Dire « je comprends » ne reconnaît pas une faute. On s’excuse quand l’erreur de l’entreprise est établie.</div>
+</div>
+<h2>Source</h2>
+<div class="carte">
+<p>Techniques de reformulation et d’empathie : supports TMK Performances, Gestion des réclamations.</p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
